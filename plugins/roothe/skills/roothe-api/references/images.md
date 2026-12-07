@@ -69,7 +69,7 @@ Creates images from a text prompt, optionally guided by input images. The respon
 
 Also accepted, with no effect: `watermark` (true or false; images never have a visible watermark) and `user`.
 
-> **Note:** Check the spelling of every parameter: an unknown parameter is refused with `400`, and the error names it. Streaming and masks are not available (`stream: false` is accepted). `asset://` image links are refused.
+> **Warning:** Check the spelling of every parameter: an unknown parameter is refused with `400`, and the error names it. Streaming and masks are not available (`stream: false` is accepted). `asset://` image links are refused.
 
 **Request**
 

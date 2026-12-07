@@ -131,9 +131,9 @@ Same on every model:
 - **Length:** without `seconds`, the video is 5 seconds.
 - **Not available:** `frames` and `camera_fixed`, on every model (set the length with `seconds`).
 
-> **Note:** 4K videos use 10-bit color and H.265 (HEVC). Some browsers and players can't play them; VLC, mpv and QuickTime Player can.
+> **Warning:** 4K videos use 10-bit color and H.265 (HEVC). Some browsers and players can't play them; VLC, mpv and QuickTime Player can.
 
-> **Note:** Safety filters sometimes block the generated audio even for harmless prompts (more often on `seedance-2.0-fast`). The video then ends `failed` with `content_blocked` and nothing is charged. Try again, or set `generate_audio: false`.
+> **Warning:** Safety filters sometimes block the generated audio even for harmless prompts (more often on `seedance-2.0-fast`). The video then ends `failed` with `content_blocked` and nothing is charged. Try again, or set `generate_audio: false`.
 
 **4K video**
 
@@ -238,7 +238,7 @@ New to videos? Start with the complete example in the [Seedance introduction](#s
 
 > **Note:** Send video requests as JSON (not `multipart/form-data`) with every parameter at the top level, use `resolution` and `ratio` (not `size`), and send only the parameters listed above (`watermark` is accepted and ignored; `service_tier` may only be `"default"`). Every video places a [hold](pricing.md#per-token) and is charged per million tokens of the finished video.
 
-> **Note:** Not available: `n` (one video per request), `frames` (use `seconds`), `callback_url` (check the status instead), `tools`, `camera_fixed`. Put text in `prompt`, not in `content`.
+> **Warning:** Not available: `n` (one video per request), `frames` (use `seconds`), `callback_url` (check the status instead), `tools`, `camera_fixed`. Put text in `prompt`, not in `content`.
 
 **Response 200**
 

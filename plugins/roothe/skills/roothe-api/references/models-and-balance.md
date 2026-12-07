@@ -147,7 +147,7 @@ console.log(r.status, await r.json());
 }
 ```
 
-> **Note:** Prices and limits in this sample are examples. Money is a USD decimal string (`"0.0162"` = 1.62 cents): parse it as a decimal, not a float, if you add amounts up.
+> **Note:** Prices and limits in this sample are examples. Money is a USD decimal string (`"0.0162"` = 1.62 cents): parse it as a decimal, not a float, if you add amounts up. A model that is enabled but not sold right now (no price) is left out of the list.
 
 **Fields of each model**
 
@@ -240,7 +240,7 @@ console.log(r.status, await r.json());
 }
 ```
 
-- A model that isn't enabled for your account gets `403 model_not_allowed`; an unknown ID gets `404 model_not_found`.
+- A model that isn't enabled for your account gets `403 model_not_allowed`; an unknown ID, or a model that is enabled but not sold right now, gets `404 model_not_found`.
 
 <a id="balance"></a>
 ## Get your balance
