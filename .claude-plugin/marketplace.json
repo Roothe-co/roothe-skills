@@ -1,0 +1,14 @@
+{
+  "name": "roothe-skills",
+  "owner": {
+    "name": "Roothe"
+  },
+  "plugins": [
+    {
+      "name": "roothe",
+      "source": "./plugins/roothe",
+      "version": "0.1.0",
+      "description": "Roothe image and video generation API (Seedream, Seedance): reference and integration rules for coding agents."
+    }
+  ]
+}
