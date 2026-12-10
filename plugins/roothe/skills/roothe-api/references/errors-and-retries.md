@@ -50,7 +50,7 @@ Errors use standard HTTP status codes and the same JSON format.
 | 422 | `idempotency_key_reused` | This `Idempotency-Key` was already used for a different request. | Use a new key for each new request. |
 | 429 | `rate_limited` | The service is busy. | Wait and retry: 2 s, 4 s, 8 s… |
 | 429 | `daily_limit_reached` | Your account reached its daily limit for this model (tokens for video, images for image models). | Wait until the limit resets at 00:00 UTC+8 (16:00 UTC); the message gives the exact time. Today's usage and limits are on the dashboard's **Overview**, under **Models & pricing**. |
-| 500 | `internal_error` | Something went wrong on our side. | Retry a few times. For a create, use the same `Idempotency-Key` (without one, check first). If it continues, send us the request ID. |
+| 500 | `internal_error` | Something went wrong on our side. | Retry a few times. For a create, use the same `Idempotency-Key` (without one, check first). |
 | 503 | `capacity_reached` | The service's daily capacity is used up. | Try again after 00:00 UTC+8 (16:00 UTC). |
 | 503 | `temporarily_unavailable` | A short outage, or the inputs of a video took too long to upload. Nothing was charged. | Retry after a few seconds. |
 
@@ -195,12 +195,8 @@ All limits in one place.
 | What | Limit |
 |---|---|
 | Request body | 50 MB |
-| Video length | `seedance-2.5` and `seedance-2.5-flash`: up to 30 seconds; `seedance-2.0`, `-2.0-fast` and `-2.0-mini`: 4 to 15 seconds; or `-1` (automatic) |
-| Video resolution | 480p, 720p, 1080p; 4K on `seedance-2.0`; `seedance-2.5-flash`, `seedance-2.0-fast` and `seedance-2.0-mini` 480p and 720p only. Drafts (`seedance-2.5` only) are 480p; finals from drafts 1080p |
+| Video length, resolution and references | per model: see [Choose a model](videos.md#seedance) |
 | Turning a draft into a final | within 14 days |
-| Video references (`seedance-2.0` models) | 9 images; 3 videos, 15 seconds in total; 3 audio clips, each 2 to 15 seconds, 15 seconds in total |
-| Video references (`seedance-2.5-flash`) | 10 images; 5 videos; 5 audio clips |
-| Video references (`seedance-2.5`) | 30 images; 10 videos, 30 seconds in total; 10 audio clips, 30 seconds in total |
 | Reference video size | at least 407,696 pixels per frame: 854x480 works, 640x360 is refused |
 | Input images for videos | Every model: JPEG, PNG, WEBP, TIFF, GIF or HEIC; 300 to 6000 px per side; width ÷ height 0.4 to 2.5; under 30 MB. |
 | Input videos for videos | MP4 or MOV; public https URL; 2 to 30 seconds each; up to 200 MB; 24 to 60 fps |
