@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.3
+
+- New image model `seedream-5.5`: three size tiers (up to 2.60 MP, up to 4.62 MP, above), every input image charged (the first included), sizes up to 2880×2880 or 3840×2160, `background: auto` (its default) and transparent images from a prompt alone.
+- Layer decomposition on 5.5: `layer_decomposition_options` (`max_images` 2–100, default 30; `text_recognition` for rich-text OCR in `data[].text_recognition`); `data[].background` in responses.
+- `GET /v1/models`: `per_image_xlarge_usd`, `per_layer_xlarge_usd`, `xlarge_threshold_pixels`, `input_image_usd`; rules `backgrounds` and per-model layer `max_images` / `text_recognition`.
+
 ## 0.1.2
 
 - Errors: `500 internal_error` advice is to retry (with the same `Idempotency-Key` for a create); it no longer asks you to send the request ID.

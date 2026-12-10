@@ -21,6 +21,7 @@ https://api.roothe.co/v1
 | `seedance-2.0-fast` | Faster, lower-cost videos, 480p and 720p. |
 | `seedance-2.0-mini` | The lowest-cost videos, 480p and 720p. |
 | `seedream-5.0-flash` | Fast, low-cost images. Good for drafts and high volume. |
+| `seedream-5.5` | The newest Seedream: sizes up to 3840×2160, transparent images from a prompt alone, and detailed layer decomposition that can also read the text in each layer. |
 | `seedream-5.0-pro` | The best image quality, and combining several input images into one. |
 | `seedream-5.0-lite` | The largest images (up to 4K) and series of related images. |
 
@@ -265,4 +266,4 @@ Words used on this page.
 | Image link | The `url` of a generated image. Anyone with the link can download the image for up to 24 hours, without a key, so keep it private. |
 | Video tokens | What a video is charged by: tokens are counted from the size, frame rate and length of the finished video, and you pay tokens × the per-million rate of that resolution. See [How video tokens are counted](pricing.md#per-token). |
 | Hold | Credit set aside while a request runs, because its final cost isn't known yet. When the result is ready you pay the real cost and the rest of the hold comes back. |
-| Daily limit | A per-model cap on what your account can use each day (tokens for video, images for image models). It resets at 00:00 UTC+8. While a request runs it counts its largest possible use (the size of its [hold](pricing.md#billing), for example 17 images for a layer decomposition); when it finishes, only the real use counts. |
+| Daily limit | A per-model cap on what your account can use each day (tokens for video, images for image models). It resets at 00:00 UTC+8. While a request runs it counts its largest possible use (the size of its [hold](pricing.md#billing), for example 17 images for a layer decomposition on Pro and Flash, `max_images` on 5.5); when it finishes, only the real use counts. |

@@ -1,6 +1,6 @@
 {
   "name": "roothe",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Roothe image and video generation API (Seedream, Seedance): reference and integration rules for coding agents.",
   "homepage": "https://www.roothe.co"
 }

@@ -95,7 +95,7 @@ Which requests to repeat after an error, and how long to wait for a response.
 
 ### Timeouts
 
-- Image requests wait until the images are ready: usually 10 to 20 s on Flash, 20 to 50 s on Lite and 40 to 100 s on Pro (longer with many input images). Image sets and layer decomposition can take a few minutes. The network in front of the API waits at most 100 s for a response: after that you get `524` (an HTML page, not a JSON error) while the images are still being made, and they are still charged. So always send an `Idempotency-Key` and, after a `524`, retry with the same key to get the result without paying again (the retry waits for the first request, so it may take a few tries).
+- Image requests wait until the images are ready: usually 10 to 20 s on Flash, 12 to 30 s on 5.5, 20 to 50 s on Lite and 40 to 100 s on Pro (longer with many input images). Image sets and layer decomposition can take a few minutes. The network in front of the API waits at most 100 s for a response: after that you get `524` (an HTML page, not a JSON error) while the images are still being made, and they are still charged. So always send an `Idempotency-Key` and, after a `524`, retry with the same key to get the result without paying again (the retry waits for the first request, so it may take a few tries).
 - Video requests return as soon as the video is queued: at once with only a prompt, but a request with input images, videos or audio first waits until they are uploaded and checked, which can take over a minute. Set your HTTP timeout to at least 120 s and send an `Idempotency-Key`. The video itself is made in the background.
 
 ### What to retry
@@ -205,9 +205,9 @@ All limits in one place.
 | Video list | last 7 days; up to 50 per page |
 | Videos per request | 1 |
 | Images per request (`n`) | 1 to 10 |
-| Input images | Pro and Flash 10, Lite 14 |
+| Input images | 5.5, Pro and Flash 10, Lite 14 |
 | Image set | 1 to 8 images; inputs plus outputs at most 15 |
-| Layer decomposition | 1 input image; up to 16 layers plus the base image |
+| Layer decomposition | 1 input image; up to 16 layers plus the base image (5.5: up to 99, set with `max_images` 2 to 100) |
 | Image and last-frame links | up to 24 hours |
 | Daily limit per model | set per account; resets at 00:00 UTC+8 (`429 daily_limit_reached`); a running request counts its largest possible use |
 | `Idempotency-Key` | 1 to 255 printable ASCII characters; kept 24 hours |

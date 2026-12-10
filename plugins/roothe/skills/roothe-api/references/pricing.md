@@ -32,8 +32,9 @@ Prices are per account (discounts apply) and can change, so they are not listed 
 - You pay for each image that is made. Images that fail or are blocked are never charged.
 - With `n` above 1, each image is made separately. You may get fewer than `n` images: a failed image is left out of `data` or listed with an `error` instead of a `url`, and is not charged. If all of them fail, you get an error response.
 - **seedream-5.0-pro:** the price depends on the size of each image (up to or above 2.61 MP). Input images: the first one is free; each extra one adds the extra input image price, for every image made. Example: 3 input images and `n: 2` cost 2 × (image price + 2 × extra input image price).
+- **seedream-5.5:** three prices by the size of each image: up to 2.60 MP, up to 4.62 MP, and above (up to 8.29 MP). Every input image costs the input image price, the first one included, for every image made. Example: 2 input images and `n: 1` cost the image price + 2 × the input image price.
 - Flash and Lite don't charge for input images.
-- Layer decomposition: each returned image (the base image and every layer) costs the layer price. On Pro the layer price depends on each image's own size, so small layers cost the lower price.
+- Layer decomposition: each returned image (the base image and every layer) costs the layer price. On Pro and 5.5 the layer price depends on each image's own size, so small layers cost the lower price. On 5.5 the input image is also charged once.
 - Image sets: each returned image costs the model's image price.
 
 ### When you are charged
@@ -47,9 +48,9 @@ Prices are per account (discounts apply) and can change, so they are not listed 
 |---|---|
 | Video, `seedance-2.5` and `seedance-2.5-flash` | About 1.25 × the price of `seconds` at that resolution. Without `seconds`: 30 seconds. With an input video: 30 seconds more. |
 | Video, `seedance-2.0`, `seedance-2.0-fast` and `seedance-2.0-mini` | About 1.25 × the price of `seconds` at that resolution. Without `seconds`: 5 seconds; with `-1`: 15 seconds. With an input video: 15 seconds more. |
-| Pro image | The higher Pro price plus extra input images, for each image (`n`). |
+| Pro or 5.5 image | The model's highest price plus the charged input images, for each image (`n`). |
 | Image set | `max_images` (8 if you leave it out, at most 15 minus the input images) × the Lite price. |
-| Layer decomposition | 17 × the layer price for images above 2.61 MP (the most layers possible). |
+| Layer decomposition | The most images it can return × the model's highest layer price: 17 on Pro and Flash; on 5.5, `max_images` (30 if left out) × the highest layer price, plus the input image price. |
 
 - If your balance, minus the holds of your other running requests, can't cover the hold, the request is refused with `422 insufficient_credit`.
 - The dashboard's **Logs** page shows the cost of each request next to its request ID. Requests that still have a hold show as `running`; videos you cancelled while queued show as `cancelled` and videos that couldn't start in time as `expired`, both with no cost.

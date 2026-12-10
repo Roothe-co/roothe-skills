@@ -73,6 +73,10 @@ console.log(r.status, await r.json());
           "max_outputs": 17
         },
         "transparent_background": true,
+        "backgrounds": [
+          "opaque",
+          "transparent"
+        ],
         "output_formats": [
           "jpeg",
           "png"
@@ -154,11 +158,11 @@ console.log(r.status, await r.json());
 - `id` (string): The value for `model` in your requests.
 - `type` (string): `image` or `video`.
 - `pricing.discount_pct` (number): Your discount on this model in percent; every price below already includes it.
-- `pricing.per_image_usd` (string): Image models: the price of each image made. `per_image_large_usd` applies to images above `large_threshold_pixels` (Pro). `per_layer_usd` / `per_layer_large_usd`: each image of a layer decomposition. `extra_input_image_usd`: each input image after the first, for every image made. A price that is missing is not sold.
+- `pricing.per_image_usd` (string): Image models: the price of each image made. `per_image_large_usd` applies to images above `large_threshold_pixels` (Pro, 5.5) and `per_image_xlarge_usd` to images above `xlarge_threshold_pixels` (5.5). `per_layer_usd` / `per_layer_large_usd` / `per_layer_xlarge_usd`: each image of a layer decomposition, by the same size tiers. `input_image_usd`: each input image, the first included (5.5); `extra_input_image_usd`: each input image after the first (Pro); both for every image made. A price that is missing is not sold.
 - `pricing.per_1m_tokens_usd` (object): Video models: price per million tokens, by billing mode (`text`; `video_input` with a reference video; `draft*` for drafts) and resolution. See [How video tokens are counted](pricing.md#per-token).
 - `pricing.last_frame_usd` (string): Video models: extra charge per video with `return_last_frame`.
 - `daily_limit` (object): `unit` (`images` or `tokens`), `limit` and `remaining` (`null` = no limit), `used_today` (running requests count their largest possible use), `reached` (no request can pass until `resets_at`, a Unix time; 00:00 UTC+8).
-- `rules` (object): What the model accepts. Images: `max_n`, `size_presets`, `max_input_images`, `image_sets` and `layer_decomposition` (`null` = not available), `transparent_background`, `output_formats`, `response_formats`. Videos: `resolutions` (sold to you), `default_resolution`, `ratios`, `seconds` (`min`, `max`, `default`; `null` = chosen or checked by the model; `auto`: `-1` lets the model choose), `references` (most reference images, videos and audio clips; `null` = checked by the model), `draft`, `output_formats`.
+- `rules` (object): What the model accepts. Images: `max_n`, `size_presets`, `max_input_images`, `image_sets` and `layer_decomposition` (`null` = not available; on 5.5 it also has `max_images` `{min, max, default}` and `text_recognition`), `transparent_background`, `backgrounds` (allowed `background` values), `output_formats`, `response_formats`. Videos: `resolutions` (sold to you), `default_resolution`, `ratios`, `seconds` (`min`, `max`, `default`; `null` = chosen or checked by the model; `auto`: `-1` lets the model choose), `references` (most reference images, videos and audio clips; `null` = checked by the model), `draft`, `output_formats`.
 
 <a id="model-retrieve"></a>
 ## Get a model
@@ -228,6 +232,10 @@ console.log(r.status, await r.json());
       "max_outputs": 17
     },
     "transparent_background": true,
+    "backgrounds": [
+      "opaque",
+      "transparent"
+    ],
     "output_formats": [
       "jpeg",
       "png"
