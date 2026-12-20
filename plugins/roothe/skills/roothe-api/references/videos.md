@@ -5,7 +5,7 @@
 <a id="seedance"></a>
 ## Seedance introduction
 
-Seedance makes videos with sound from text, images, a video or audio. Five models share the same endpoints and parameters: see [Choose a model](#seedance-models).
+Seedance makes videos with sound from text, images, a video or audio. Seven models share the same endpoints and parameters: see [Choose a model](#seedance-models).
 
 ### How it works
 
@@ -103,30 +103,38 @@ if (video.status === "completed") {
 <a id="seedance-models"></a>
 ### Choose a model
 
-| Feature | seedance-2.5 | seedance-2.5-flash | seedance-2.0 | seedance-2.0-fast | seedance-2.0-mini |
-|---|---|---|---|---|---|
-| Best for | Longest videos, draft mode, explicit edit and extend | Up to 30 seconds at a lower price than `seedance-2.5` | Up to 4K | Lower price than `seedance-2.0` | Lowest price |
-| `resolution` | `480p`, `720p` (default) or `1080p` | `480p` or `720p` (default) | `480p`, `720p` (default), `1080p` or `4k` | `480p` or `720p` (default) | `480p` or `720p` (default) |
-| `seconds` | 4 to 30, or `-1`. Without `seconds`, the model chooses the length (10 seconds in our tests) | 4 to 30, or `-1`. Without `seconds`, the model chooses the length | 4 to 15 (default 5), or `-1` | 4 to 15 (default 5), or `-1` | 4 to 15 (default 5), or `-1` |
-| Reference images | up to 30 | up to 10 | up to 9 | up to 9 | up to 9 |
-| Reference videos | up to 10, 30 seconds in total | up to 5, 30 seconds in total | up to 3, each 2 to 15 seconds, 15 seconds in total | up to 3, each 2 to 15 seconds, 15 seconds in total | up to 3, each 2 to 15 seconds, 15 seconds in total |
-| Reference audio | up to 10, 30 seconds in total | up to 5 | up to 3, each 2 to 15 seconds, 15 seconds in total, only together with an image or a video | up to 3, each 2 to 15 seconds, 15 seconds in total, only together with an image or a video | up to 3, each 2 to 15 seconds, 15 seconds in total, only together with an image or a video |
-| `ratio` with a reference video | `adaptive` for edit and extend | `adaptive` for edit and extend | any value | any value | any value |
-| `draft` | available | not available | not available | not available | not available |
-| `omni_reference_task_type`, `output_format: "mov"` | available | available | not available | not available | not available |
+| Feature | seedance-2.6 | seedance-2.6-flash | seedance-2.5 | seedance-2.5-flash | seedance-2.0 | seedance-2.0-fast | seedance-2.0-mini |
+|---|---|---|---|---|---|---|---|
+| Best for | Newest model: up to 4K and 30 seconds, the most references | Seedance 2.6 at a lower price, 720p or 1080p | Draft mode, 480p | Up to 30 seconds at a lower price than `seedance-2.5` | Up to 4K | Lower price than `seedance-2.0` | Lowest price |
+| `resolution` | `720p` (default), `1080p` or `4k` | `720p` (default) or `1080p` | `480p`, `720p` (default) or `1080p` | `480p` or `720p` (default) | `480p`, `720p` (default), `1080p` or `4k` | `480p` or `720p` (default) | `480p` or `720p` (default) |
+| `seconds` | 4 to 30, or `-1`. Without `seconds`, the model chooses the length (8 seconds in our tests) | 4 to 30, or `-1`. Without `seconds`, the model chooses the length (10 seconds in our tests) | 4 to 30, or `-1`. Without `seconds`, the model chooses the length (10 seconds in our tests) | 4 to 30, or `-1`. Without `seconds`, the model chooses the length | 4 to 15 (default 5), or `-1` | 4 to 15 (default 5), or `-1` | 4 to 15 (default 5), or `-1` |
+| Reference images | up to 30 | up to 10 | up to 30 | up to 10 | up to 9 | up to 9 | up to 9 |
+| Reference videos | up to 10, each 2 to 30 seconds, 30 seconds in total | up to 5, each 2 to 30 seconds, 30 seconds in total | up to 10, 30 seconds in total | up to 5, 30 seconds in total | up to 3, each 2 to 15 seconds, 15 seconds in total | up to 3, each 2 to 15 seconds, 15 seconds in total | up to 3, each 2 to 15 seconds, 15 seconds in total |
+| Reference audio | up to 10, each 2 to 30 seconds, 30 seconds in total | up to 5, each 2 to 30 seconds, 30 seconds in total | up to 10, 30 seconds in total | up to 5 | up to 3, each 2 to 15 seconds, 15 seconds in total, only together with an image or a video | up to 3, each 2 to 15 seconds, 15 seconds in total, only together with an image or a video | up to 3, each 2 to 15 seconds, 15 seconds in total, only together with an image or a video |
+| `ratio` with a reference video | `adaptive` for edit and extend | `adaptive` for edit and extend | `adaptive` for edit and extend | `adaptive` for edit and extend | any value | any value | any value |
+| `draft` | not available | not available | available | not available | not available | not available | not available |
+| `omni_reference_task_type`, `output_format: "mov"` | available | available | available | available | not available | not available | not available |
 
 Same on every model:
 
 | Setting | Options |
 |---|---|
-| `ratio` | `16:9` (default), `4:3`, `1:1`, `3:4`, `9:16`, `21:9` or `adaptive`; `adaptive` is the default with a reference video on `seedance-2.5` and `seedance-2.5-flash` |
+| `ratio` | `16:9` (default), `4:3`, `1:1`, `3:4`, `9:16`, `21:9` or `adaptive`; `adaptive` is the default with a reference video on `seedance-2.6`, `seedance-2.6-flash`, `seedance-2.5` and `seedance-2.5-flash` |
 | `generate_audio` | `true` (default) adds sound and speech |
 | Input images | Every model: JPEG, PNG, WEBP, TIFF, GIF or HEIC; 300 to 6000 px per side; width ÷ height 0.4 to 2.5; under 30 MB. |
+
+<a id="seedance-26"></a>
+### Seedance 2.6 and 2.6 Flash
+
+- Same parameters and rules as `seedance-2.5` (edit, extend, `omni_reference_task_type`, `output_format: "mov"`, audio-only references), except: no `480p`, no draft mode, and `seconds` from 4 to 30 (or `-1`).
+- An edited video (`omni_reference_task_type: "edit"`) must be 4 to 30 seconds long.
+- **1080p** videos use 10-bit color and H.265 (HEVC), on both models; 720p videos use H.264. Some browsers and players can't play HEVC; VLC, mpv and QuickTime Player can.
+- **4K** (`seedance-2.6` only): only a few 4K videos can be made at the same time. When that limit is reached you get `429 rate_limited` and nothing is charged: retry a little later.
 
 <a id="seedance-20"></a>
 ### Seedance 2.0, fast and mini
 
-- **Edit or extend** a reference video by saying so in the prompt, for example "Extend @Video1 forward". The model decides from the prompt: an edit is not always applied, and an extension may first replay the input video. For an explicit edit mode, use `seedance-2.5` or `seedance-2.5-flash`.
+- **Edit or extend** a reference video by saying so in the prompt, for example "Extend @Video1 forward". The model decides from the prompt: an edit is not always applied, and an extension may first replay the input video. For an explicit edit mode, use `seedance-2.6`, `seedance-2.6-flash`, `seedance-2.5` or `seedance-2.5-flash`.
 - **First and last frame** images can't be combined with reference images, videos or audio in one request.
 - **Length:** without `seconds`, the video is 5 seconds.
 - **Not available:** `frames` and `camera_fixed`, on every model (set the length with `seconds`).
@@ -218,11 +226,11 @@ New to videos? Start with the complete example in the [Seedance introduction](#s
 
 **Body parameters**
 
-- `model` (string, required): `seedance-2.5`, `seedance-2.5-flash`, `seedance-2.0`, `seedance-2.0-fast` or `seedance-2.0-mini`, if enabled for your account (others get `403 model_not_allowed`). Differences: [Choose a model](#seedance-models).
+- `model` (string, required): `seedance-2.6`, `seedance-2.6-flash`, `seedance-2.5`, `seedance-2.5-flash`, `seedance-2.0`, `seedance-2.0-fast` or `seedance-2.0-mini`, if enabled for your account (others get `403 model_not_allowed`). Differences: [Choose a model](#seedance-models).
 - `prompt` (string): What should happen in the video. Required, except for a final video from a draft, or when `content` has an image, video or audio.
-- `seconds` (integer): Length in whole seconds (a string like `"5"` also works); `-1` lets the model choose. The range and the default depend on the model: see [Choose a model](#seedance). You pay for the length made, so set `seconds` to control the cost. With a reference video on `seedance-2.5` or `seedance-2.5-flash`, the default is `-1`; an edit needs `-1`. `duration` is accepted as another name for `seconds` (send one, or the same value in both).
+- `seconds` (integer): Length in whole seconds (a string like `"5"` also works); `-1` lets the model choose. The range and the default depend on the model: see [Choose a model](#seedance). You pay for the length made, so set `seconds` to control the cost. With a reference video on `seedance-2.6`, `seedance-2.6-flash`, `seedance-2.5` or `seedance-2.5-flash`, the default is `-1`; an edit needs `-1`. `duration` is accepted as another name for `seconds` (send one, or the same value in both).
 - `resolution` (string, default `720p`): `480p`, `720p`, `1080p` or `4k`; which ones a model offers: see [Choose a model](#seedance). Drafts are 480p; a final video from a draft is 1080p.
-- `ratio` (string): `16:9`, `4:3`, `1:1`, `3:4`, `9:16`, `21:9` or `adaptive` (follows the input image or video). Default: `16:9`; `adaptive` with a first-frame image, and with a reference video on `seedance-2.5` and `seedance-2.5-flash`. Edit and extend need `adaptive`.
+- `ratio` (string): `16:9`, `4:3`, `1:1`, `3:4`, `9:16`, `21:9` or `adaptive` (follows the input image or video). Default: `16:9`; `adaptive` with a first-frame image, and with a reference video on `seedance-2.6`, `seedance-2.6-flash`, `seedance-2.5` and `seedance-2.5-flash`. Edit and extend need `adaptive`.
 - `size` (string): Not accepted for videos: use `resolution` and `ratio`.
 - `generate_audio` (boolean, default `true`): Adds sound and speech. Must be `true` or `false` (not a string). Doesn't change the price.
 - `seed` (integer): -1 (random) to 2147483647. The same seed and request give similar results.
@@ -230,8 +238,8 @@ New to videos? Start with the complete example in the [Seedance introduction](#s
 - `input_reference` (string): One start image: a URL or a base64 data URL. Don't also send a `first_frame` item in `content`.
 - `draft` (boolean): `seedance-2.5` only: `true` makes a 480p draft you can later turn into a 1080p video. See [Draft mode tutorial](video-drafts.md#video-drafts).
 - `return_last_frame` (boolean): `true` also returns the last frame as an image. See [Chain videos tutorial](video-chaining.md#video-last-frame).
-- `omni_reference_task_type` (string, default `auto`): `seedance-2.5` and `seedance-2.5-flash` only, with a reference video: `edit` changes it, `extend` continues it, `reference` uses it only as a reference, `auto` lets the model decide from the prompt. Other models accept only `auto`. See [Edit & extend tutorial](video-edit-extend.md#video-edit-extend).
-- `output_format` (string, default `mp4`): `mp4` or `mov` on `seedance-2.5` and `seedance-2.5-flash`; `mp4` only on the `seedance-2.0` models.
+- `omni_reference_task_type` (string, default `auto`): `seedance-2.6`, `seedance-2.6-flash`, `seedance-2.5` and `seedance-2.5-flash` only, with a reference video: `edit` changes it, `extend` continues it, `reference` uses it only as a reference, `auto` lets the model decide from the prompt. Other models accept only `auto`. See [Edit & extend tutorial](video-edit-extend.md#video-edit-extend).
+- `output_format` (string, default `mp4`): `mp4` or `mov` on `seedance-2.6`, `seedance-2.6-flash`, `seedance-2.5` and `seedance-2.5-flash`; `mp4` only on the `seedance-2.0` models.
 - `execution_expires_after` (integer): Seconds the video may wait to start, 3600 to 259200. If it can't start in time it ends as `expired` and is refunded.
 - `priority` (integer): Queue priority, 0 to 9.
 - `safety_identifier` (string): Your own ID for the end user (1 to 64 characters), to help with abuse reports.
@@ -614,7 +622,7 @@ Returned when you create, check or list videos.
 - `completed_at` (integer): When it was completed, failed or cancelled (Unix time in seconds). `null` while it is running and for `expired`.
 - `seconds` (string): Length, for example `"5"`. Can be `null` until the video is made.
 - `size` (string): Width x height of the video, for example `"854x480"` (`seedance-2.5`, 480p 16:9) or `"864x496"` (2.0 models, 480p 16:9). Can be `null` until the video is made.
-- `model` (string): The model used: `seedance-2.5`, `seedance-2.5-flash`, `seedance-2.0`, `seedance-2.0-fast` or `seedance-2.0-mini`.
+- `model` (string): The model used: `seedance-2.6`, `seedance-2.6-flash`, `seedance-2.5`, `seedance-2.5-flash`, `seedance-2.0`, `seedance-2.0-fast` or `seedance-2.0-mini`.
 - `usage` (object): When completed: `duration_seconds`, `video_resolution` and `total_tokens`. `null` until then.
 - `seed, ratio, resolution, generate_audio` (various): The settings actually used. Filled in while the video is made.
 - `draft` (boolean): `true` for drafts.

@@ -9,7 +9,7 @@ Get the last frame of a video as an image, and use it as the first frame of the 
 
 - Add `return_last_frame: true`. When the video is `completed`, it has a `last_frame_url` (an image link, valid up to 24 hours).
 - Start the next video with that link as a `first_frame` item.
-- Set `seconds`: on `seedance-2.5` and `seedance-2.5-flash`, without it the model chooses the length.
+- Set `seconds`: on `seedance-2.6`, `seedance-2.6-flash`, `seedance-2.5` and `seedance-2.5-flash`, without it the model chooses the length.
 
 **1. First video**
 
@@ -133,7 +133,7 @@ console.log(r.status, await r.json());
 
 ### When the model chooses the length
 
-With `seconds: -1`, or a `seedance-2.5` / `seedance-2.5-flash` video without `seconds`, the model chooses the length. In this example (`return_last_frame` without `seconds`) it made a 10-second video.
+With `seconds: -1`, or a `seedance-2.6`, `seedance-2.6-flash`, `seedance-2.5` or `seedance-2.5-flash` video without `seconds`, the model chooses the length. In this example (`return_last_frame` without `seconds`) it made a 10-second video.
 
 **Request**
 

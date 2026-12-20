@@ -15,6 +15,8 @@ https://api.roothe.co/v1
 
 | Model | Use it for |
 |---|---|
+| `seedance-2.6` | The newest Seedance: videos up to 30 seconds at 720p, 1080p or 4K, with sound, many references (up to 30 images), explicit edit and extend. |
+| `seedance-2.6-flash` | Lower-cost Seedance 2.6 videos up to 30 seconds, 720p and 1080p. |
 | `seedance-2.5` | Videos from text or images, 480p to 1080p, with sound. Draft mode and explicit edit and extend. |
 | `seedance-2.5-flash` | Lower-cost videos up to 30 seconds, 480p and 720p. |
 | `seedance-2.0` | Videos from 480p up to 4K. |

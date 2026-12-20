@@ -22,7 +22,7 @@ A video uses about width × height × (24 × seconds + 1) ÷ 1024 tokens. For ex
 
 With a reference video, the tokens also count the input: (input seconds, rounded down, + output seconds). The input counts as at least two thirds of the output length, rounded up. For example, a 3.3-second reference video with a 6-second output is billed as 10 seconds.
 
-- **Length:** set `seconds` to control the cost. Without it, `seedance-2.5` and `seedance-2.5-flash` choose the length themselves (10 seconds in our tests) and the `seedance-2.0` models make 5 seconds. `seconds: -1` lets any model choose.
+- **Length:** set `seconds` to control the cost. Without it, `seedance-2.6`, `seedance-2.6-flash`, `seedance-2.5` and `seedance-2.5-flash` choose the length themselves (8 to 10 seconds in our tests) and the `seedance-2.0` models make 5 seconds. `seconds: -1` lets any model choose.
 - **Hold:** credit is set aside until the video is finished, then you pay for the real tokens (see below).
 
 ### Images
@@ -46,7 +46,7 @@ Prices are per account (discounts apply) and can change, so they are not listed 
 
 | Request | Size of the hold |
 |---|---|
-| Video, `seedance-2.5` and `seedance-2.5-flash` | About 1.25 × the price of `seconds` at that resolution. Without `seconds`: 30 seconds. With an input video: 30 seconds more. |
+| Video, `seedance-2.6`, `seedance-2.6-flash`, `seedance-2.5` and `seedance-2.5-flash` | About 1.25 × the price of `seconds` at that resolution. Without `seconds`: 30 seconds. With an input video: 30 seconds more. |
 | Video, `seedance-2.0`, `seedance-2.0-fast` and `seedance-2.0-mini` | About 1.25 × the price of `seconds` at that resolution. Without `seconds`: 5 seconds; with `-1`: 15 seconds. With an input video: 15 seconds more. |
 | Pro or 5.5 image | The model's highest price plus the charged input images, for each image (`n`). |
 | Image set | `max_images` (8 if you leave it out, at most 15 minus the input images) × the Lite price. |

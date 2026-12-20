@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.4
+
+- New video models `seedance-2.6` (720p, 1080p, 4K) and `seedance-2.6-flash` (720p, 1080p): 4 to 30 seconds or `-1`, up to 30 / 10 / 10 (2.6) and 10 / 5 / 5 (Flash) reference images, videos and audio clips, the same edit and extend rules as `seedance-2.5`, no 480p and no draft mode.
+- 4K on `seedance-2.6` can return `429 rate_limited` when too many 4K videos are being made at once: nothing is charged; retry later.
+
 ## 0.1.3
 
 - New image model `seedream-5.5`: three size tiers (up to 2.60 MP, up to 4.62 MP, above), every input image charged (the first included), sizes up to 2880×2880 or 3840×2160, `background: auto` (its default) and transparent images from a prompt alone.
