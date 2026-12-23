@@ -105,8 +105,8 @@ if (video.status === "completed") {
 
 | Feature | seedance-2.6 | seedance-2.6-flash | seedance-2.5 | seedance-2.5-flash | seedance-2.0 | seedance-2.0-fast | seedance-2.0-mini |
 |---|---|---|---|---|---|---|---|
-| Best for | Newest model: up to 4K and 30 seconds, the most references | Seedance 2.6 at a lower price, 720p or 1080p | Draft mode, 480p | Up to 30 seconds at a lower price than `seedance-2.5` | Up to 4K | Lower price than `seedance-2.0` | Lowest price |
-| `resolution` | `720p` (default), `1080p` or `4k` | `720p` (default) or `1080p` | `480p`, `720p` (default) or `1080p` | `480p` or `720p` (default) | `480p`, `720p` (default), `1080p` or `4k` | `480p` or `720p` (default) | `480p` or `720p` (default) |
+| Best for | Newest model: up to 4K and 30 seconds, the most references | Seedance 2.6 at a lower price, 480p to 1080p | Draft mode, 480p | Up to 30 seconds at a lower price than `seedance-2.5` | Up to 4K | Lower price than `seedance-2.0` | Lowest price |
+| `resolution` | `720p` (default), `1080p` or `4k` | `480p`, `720p` (default) or `1080p` | `480p`, `720p` (default) or `1080p` | `480p` or `720p` (default) | `480p`, `720p` (default), `1080p` or `4k` | `480p` or `720p` (default) | `480p` or `720p` (default) |
 | `seconds` | 4 to 30, or `-1`. Without `seconds`, the model chooses the length (8 seconds in our tests) | 4 to 30, or `-1`. Without `seconds`, the model chooses the length (10 seconds in our tests) | 4 to 30, or `-1`. Without `seconds`, the model chooses the length (10 seconds in our tests) | 4 to 30, or `-1`. Without `seconds`, the model chooses the length | 4 to 15 (default 5), or `-1` | 4 to 15 (default 5), or `-1` | 4 to 15 (default 5), or `-1` |
 | Reference images | up to 30 | up to 10 | up to 30 | up to 10 | up to 9 | up to 9 | up to 9 |
 | Reference videos | up to 10, each 2 to 30 seconds, 30 seconds in total | up to 5, each 2 to 30 seconds, 30 seconds in total | up to 10, 30 seconds in total | up to 5, 30 seconds in total | up to 3, each 2 to 15 seconds, 15 seconds in total | up to 3, each 2 to 15 seconds, 15 seconds in total | up to 3, each 2 to 15 seconds, 15 seconds in total |
@@ -126,9 +126,9 @@ Same on every model:
 <a id="seedance-26"></a>
 ### Seedance 2.6 and 2.6 Flash
 
-- Same parameters and rules as `seedance-2.5` (edit, extend, `omni_reference_task_type`, `output_format: "mov"`, audio-only references), except: no `480p`, no draft mode, and `seconds` from 4 to 30 (or `-1`).
+- Same parameters and rules as `seedance-2.5` (edit, extend, `omni_reference_task_type`, `output_format: "mov"`, audio-only references), except: no draft mode, `seconds` from 4 to 30 (or `-1`), and `480p` on `seedance-2.6-flash` only.
 - An edited video (`omni_reference_task_type: "edit"`) must be 4 to 30 seconds long.
-- **1080p** videos use 10-bit color and H.265 (HEVC), on both models; 720p videos use H.264. Some browsers and players can't play HEVC; VLC, mpv and QuickTime Player can.
+- **1080p** videos use 10-bit color and H.265 (HEVC), on both models; 480p and 720p videos use H.264. Some browsers and players can't play HEVC; VLC, mpv and QuickTime Player can.
 - **4K** (`seedance-2.6` only): only a few 4K videos can be made at the same time. When that limit is reached you get `429 rate_limited` and nothing is charged: retry a little later.
 
 <a id="seedance-20"></a>

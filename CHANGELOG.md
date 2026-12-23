@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.5
+
+- `seedance-2.6-flash` now also makes `480p` videos (the default stays `720p`). `seedance-2.6` still starts at 720p.
+
 ## 0.1.4
 
 - New video models `seedance-2.6` (720p, 1080p, 4K) and `seedance-2.6-flash` (720p, 1080p): 4 to 30 seconds or `-1`, up to 30 / 10 / 10 (2.6) and 10 / 5 / 5 (Flash) reference images, videos and audio clips, the same edit and extend rules as `seedance-2.5`, no 480p and no draft mode.
